@@ -1,0 +1,12 @@
+services:
+  legis:
+    build: .
+    container_name: legis
+    ports:
+      - '3000:3000'
+    environment:
+      HOSTNAME: '0.0.0.0'
+      PORT: '3000'
+    volumes:
+      - ./.docker-data:/app/data
+    restart: unless-stopped

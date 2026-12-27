@@ -1,0 +1,391 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/stix-two-text/wght.css';
+@import '@fontsource-variable/stix-two-text/wght-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+:root {
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='system'] {
+  color-scheme: light dark;
+}
+
+@theme {
+  --font-serif: 'STIX Two Text Variable', 'STIX Two Text', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Serif carries what you read; mono carries what is measured. Six sizes, no others. */
+  --text-*: initial;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.35;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.35;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.5;
+  --text-heading: 1.3125rem;
+  --text-heading--line-height: 1.25;
+  --text-title: 2rem;
+  --text-title--line-height: 1.15;
+
+  --color-black: light-dark(#faf8f3, #000000);
+  --color-raised: light-dark(#f0ede4, #111111);
+  --color-rule: light-dark(#e6e2d8, #1d1d1d);
+  --color-line: light-dark(#d4cfc3, #2a2a2a);
+  --color-line-strong: light-dark(#a8a296, #464646);
+  --color-quiet: light-dark(#636059, #969084);
+  --color-fg: light-dark(#262522, #e6e0d2);
+  --color-bright: light-dark(#11110f, #f7f3e8);
+  --color-green: light-dark(#218535, #2ea043);
+  --color-danger: light-dark(#b83b2e, #e5786b);
+  --color-danger-line: light-dark(#d48980, #7a2e26);
+  --color-danger-bg: light-dark(#f8ecea, #160908);
+
+  /* Things you press or type in are softened; rules, grids and tables stay square. */
+  --radius-*: initial;
+  --radius-mark: 2px;
+  --radius-inner: 3px;
+  --radius-ctl: 4px;
+  --radius-panel: 8px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 48em;
+  --breakpoint-md: 62em;
+  --breakpoint-lg: 75em;
+
+  /* Every control is `ctl` tall, and pads its words by `pad`. An icon alone sits in a square. */
+  --spacing-ctl: 2rem;
+  --spacing-pad: 0.75rem;
+  --spacing-gutter: clamp(16px, 3vw, 32px);
+  --spacing-header: 3.5rem;
+  --spacing-tabbar: 3.75rem;
+}
+
+@theme static {
+  --color-heat-0: light-dark(#e9e6dc, #161616);
+  --color-heat-1: light-dark(#9be9a8, #0e4429);
+  --color-heat-2: light-dark(#40c463, #006d32);
+  --color-heat-3: light-dark(#30a14e, #26a641);
+  --color-heat-4: light-dark(#216e39, #39d353);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --spacing-ctl: 2.5rem;
+    --spacing-pad: 0.875rem;
+    --text-meta: 0.875rem;
+  }
+}
+
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-quiet);
+}
+
+@utility title {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--color-bright);
+}
+
+@utility heading {
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  color: var(--color-bright);
+}
+
+/* The one definition of a control's shape. Pair with `px-pad` for words or `w-ctl` for an icon. */
+@utility ctl {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--spacing-ctl);
+  border-radius: var(--radius-ctl);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1;
+  white-space: nowrap;
+  & > svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+  /* Drawn at 40px on touch, but answers to at least 44. */
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -3px 0;
+    }
+  }
+}
+
+/* Controls joined into one box, all as wide as the widest. */
+@utility ctl-group {
+  display: inline-grid;
+  flex-shrink: 0;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: var(--spacing-ctl);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-ctl);
+  & > * {
+    height: 100%;
+    border-radius: 0;
+    color: var(--color-quiet);
+    &:hover:not(:disabled, [aria-pressed='true']) {
+      color: var(--color-bright);
+    }
+    /* Only the arrow dims, not the line beside it. */
+    &:disabled {
+      opacity: 1;
+      color: var(--color-line-strong);
+    }
+    &[aria-pressed='true'] {
+      background: var(--color-fg);
+      color: var(--color-black);
+    }
+    &:not(:first-child) {
+      border-left: 1px solid var(--color-line-strong);
+    }
+    &:first-child {
+      border-radius: var(--radius-inner) 0 0 var(--radius-inner);
+    }
+    &:last-child {
+      border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+    }
+  }
+}
+
+/* Anything you type or choose in. */
+@utility field {
+  height: var(--spacing-ctl);
+  min-width: 0;
+  padding-inline: var(--spacing-pad);
+  appearance: none;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-ctl);
+  background: var(--color-black);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  &:hover,
+  &:focus {
+    border-color: var(--color-fg);
+  }
+  &:focus {
+    outline: none;
+  }
+}
+
+@utility textlink {
+  color: var(--color-bright);
+  text-decoration: underline 1px var(--color-line-strong);
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-color: var(--color-fg);
+  }
+}
+
+/*
+ * A ruled grid in a rounded frame. Every cell draws its right and lower rule; the outermost ones
+ * fall under the frame's edge and are clipped, so any number of columns comes out even.
+ */
+@utility frame {
+  overflow: clip;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  & > * {
+    margin: 0 -1px -1px 0;
+    & > * {
+      border: solid var(--color-rule);
+      border-width: 0 1px 1px 0;
+    }
+  }
+}
+
+/* Dotted underline for anything that opens a book. */
+@utility booklink {
+  color: var(--color-bright);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  &:hover {
+    text-decoration: underline dotted 1px var(--color-fg);
+  }
+}
+
+/* Stretches a link over its nearest positioned ancestor, so a row needs only one anchor. */
+@utility stretched {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-black);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+    scroll-padding: calc(var(--spacing-header) + 12px) 0 calc(var(--spacing-tabbar) + 24px);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Only where scrollbars take no room, or hiding one would nudge the page sideways. */
+  @media (pointer: coarse) {
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    color: var(--color-fg);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    font-optical-sizing: auto;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  label,
+  summary,
+  a {
+    touch-action: manipulation;
+  }
+
+  .lucide {
+    stroke-width: 1.6;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  code,
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    font-variant-numeric: normal;
+  }
+
+  ::selection {
+    background: var(--color-fg);
+    color: var(--color-black);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-bright);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--color-quiet);
+    opacity: 1;
+  }
+
+  [type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  [type='number'] {
+    appearance: textfield;
+  }
+
+  ::-webkit-calendar-picker-indicator {
+    margin-inline-start: 6px;
+    opacity: 0.6;
+    cursor: pointer;
+  }
+
+  /* Below 16px, iOS zooms the page when a field is focused. */
+  @media (pointer: coarse) {
+    input,
+    select {
+      font-size: 1rem !important;
+    }
+  }
+
+  /* Keep the platform picker on phones; draw our own ruled one where a mouse is used. */
+  @supports (appearance: base-select) {
+    @media (pointer: fine) {
+      select,
+      ::picker(select) {
+        appearance: base-select;
+      }
+      ::picker(select) {
+        margin-block: 4px;
+        padding: 4px;
+        border: 1px solid var(--color-line-strong);
+        border-radius: var(--radius-ctl);
+        background: var(--color-black);
+        color: var(--color-fg);
+      }
+      select::picker-icon {
+        display: none;
+      }
+      option {
+        gap: 10px;
+        padding: 5px 10px 5px 6px;
+        border-radius: var(--radius-inner);
+      }
+      option:hover,
+      option:focus-visible {
+        outline: none;
+        background: var(--color-raised);
+        color: var(--color-bright);
+      }
+      option::checkmark {
+        content: '✓';
+      }
+    }
+  }
+}
+
+@keyframes late {
+  from {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}

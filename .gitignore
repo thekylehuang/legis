@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+.svelte-kit
+test/dist
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.docker-data
+data
+.DS_Store
+.direnv
+.envrc
