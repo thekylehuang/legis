@@ -49,8 +49,8 @@
   --radius-*: initial;
   --radius-mark: 2px;
   --radius-inner: 3px;
-  --radius-ctl: 4px;
-  --radius-panel: 8px;
+  --radius-ctl: 2px;
+  --radius-panel: 4px;
 
   --breakpoint-*: initial;
   --breakpoint-sm: 48em;
